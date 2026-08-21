@@ -1,0 +1,6 @@
+# dsh-lifecycle-controls bundle patch: one insert row registering the plugin
+# at the host level, so its /lifecycle/restart and /lifecycle/terminate HTTP
+# routes and the top-of-page client buttons persist across restarts.
+- insert:
+    - id: lifecycle-controls
+      name: dsh-lifecycle-controls
