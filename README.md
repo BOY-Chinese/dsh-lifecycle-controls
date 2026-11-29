@@ -1,10 +1,10 @@
 # dsh-lifecycle-controls
 
-DSH 永久插件：在页面右上角提供三个固定悬浮按钮，用于控制后端进程生命周期。
+DSH 永久插件：在页面顶端中间提供三个固定悬浮按钮，用于控制后端进程生命周期。
 
 ## 按钮说明
 
-三个按钮固定在页面右上角，颜色分别为蓝、绿、红：
+三个按钮固定在页面顶端中间，颜色分别为蓝、绿、红：
 
 ![按钮示意图](assets/buttons-screenshot.png)
 
@@ -19,7 +19,7 @@ DSH 永久插件：在页面右上角提供三个固定悬浮按钮，用于控�
 - `package.json` — 插件清单：`dsh.bundle.patch` 声明宿主插件行，`dsh.client` 声明 web 端客户端包。
 - `cordis.patch.yml` — 向 Cordis 组合树插入宿主插件行（`lifecycle-controls`）。
 - `lib/index.js` — Host 端：注册 `POST /lifecycle/restart` 与 `POST /lifecycle/terminate` 两条 loopback HTTP 路由。
-- `lib/client.js` — Client 端：注入 CSS 样式，并通过 `shell.overlay` 槽位渲染右上角按钮栏，调用上述路由。
+- `lib/client.js` — Client 端：注入 CSS 样式，并通过 `shell.overlay` 槽位渲染顶端中间按钮栏，调用上述路由。
 
 ## 安装
 
