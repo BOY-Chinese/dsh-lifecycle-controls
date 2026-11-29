@@ -1,10 +1,10 @@
 # dsh-lifecycle-controls
 
-DSH 永久插件：在页面顶端中间提供三个固定悬浮按钮，用于控制后端进程生命周期。
+DSH 永久插件：提供三个悬浮按钮（默认位于页面顶端中间），用于控制后端进程生命周期。**按钮栏可自由拖动到页面任意位置**，位置自动记忆（localStorage），刷新 / 重启后保持。
 
 ## 按钮说明
 
-三个按钮固定在页面顶端中间，颜色分别为蓝、绿、红：
+三个按钮颜色分别为蓝、绿、红，整条按钮栏可拖动：
 
 ![按钮示意图](assets/buttons-screenshot.png)
 
@@ -14,12 +14,18 @@ DSH 永久插件：在页面顶端中间提供三个固定悬浮按钮，用于�
 
 每个「重启 / 终止」前都会弹确认框防止误触。
 
+## 拖动说明
+
+- 按住按钮栏的**空白处**（按钮之间的缝隙或内边距）即可拖动，按钮本身不触发拖动。
+- 位置被夹紧在视口范围内，不会拖出屏幕；窗口缩小后自动夹回可视区。
+- 拖动结束后的位置写入 `localStorage`（键名 `lifecycle-bar-pos`），刷新、重启后保持；清除该键即可恢复默认顶端居中。
+
 ## 结构
 
 - `package.json` — 插件清单：`dsh.bundle.patch` 声明宿主插件行，`dsh.client` 声明 web 端客户端包。
 - `cordis.patch.yml` — 向 Cordis 组合树插入宿主插件行（`lifecycle-controls`）。
 - `lib/index.js` — Host 端：注册 `POST /lifecycle/restart` 与 `POST /lifecycle/terminate` 两条 loopback HTTP 路由。
-- `lib/client.js` — Client 端：注入 CSS 样式，并通过 `shell.overlay` 槽位渲染顶端中间按钮栏，调用上述路由。
+- `lib/client.js` — Client 端：注入 CSS 样式，并通过 `shell.overlay` 槽位渲染可拖动按钮栏，调用上述路由。
 
 ## 安装
 

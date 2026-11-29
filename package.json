@@ -1,7 +1,7 @@
 {
   "name": "dsh-lifecycle-controls",
-  "version": "0.1.0",
-  "description": "DSH lifecycle-controls plugin: top-of-page buttons to restart, refresh, or terminate the backend process (blue/green/red), with auto-reconnect after restart.",
+  "version": "0.2.0",
+  "description": "DSH lifecycle-controls plugin: draggable floating buttons to restart, refresh, or terminate the backend process (blue/green/red), with position persistence and auto-reconnect after restart.",
   "type": "module",
   "main": "lib/index.js",
   "files": [
