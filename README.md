@@ -46,3 +46,7 @@ pnpm install
 - **为什么不用 `setsid` 后台分离**：dsh 的 shell 服务把每条命令放进 `dsh-subprocess-*.scope` cgroup，dsh 退出时按 cgroup 清理仍存活的进程——`setsid` 只能逃离进程组信号，逃不离 cgroup 清理，watcher 必死（曾导致「点了重启后端死了没人拉起」）。
 - **9p 通道自检**：WSL 与 Windows 之间所有 `/mnt/*` 盘共享同一条 9p 连接（`trans=fd`）；杀掉有在途 9p 请求的进程可能令该连接永久 EIO（参见 microsoft/WSL#41702、#41191）。插件启动 8 秒后自动探测各 drvfs 挂载，若发现挂载死亡会在日志中给出**免重启修复命令**（`sudo umount -l <挂载点> && sudo mount -t drvfs <盘>: <挂载点>`），无需 `wsl --shutdown`。
 - 若重启后希望新进程受守护 / 自动拉起，建议用 systemd 等托管 `dsh web`。
+
+## 许可
+
+本项目采用 [MITNC-1.1](LICENSE) 许可。
